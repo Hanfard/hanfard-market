@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hanfard Market - toko produk digital pilihan.">
+  <title>Hanfard Market</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="#home">Hanfard <span>Market</span></a>
+    <nav><a href="#home">Beranda</a><a href="#produk">Produk</a><a href="#tentang">Tentang</a></nav>
+    <button class="cart-button" onclick="openCart()">Keranjang (<span id="cartCount">0</span>)</button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <p class="eyebrow">DIGITAL PRODUCTS STORE</p>
+      <h1>Ide hebat dimulai dari <span>produk yang tepat.</span></h1>
+      <p class="hero-copy">Temukan template, e-book, dan perlengkapan digital untuk belajar, bekerja, dan berkarya.</p>
+      <a class="primary-button" href="#produk">Jelajahi Produk</a>
+    </section>
+
+    <section class="catalog" id="produk">
+      <div class="section-heading"><div><p class="eyebrow">KOLEKSI KAMI</p><h2>Produk pilihan</h2></div><p>Pilih produk digital favoritmu.</p></div>
+      <div class="tools">
+        <input id="search" type="search" placeholder="Cari produk..." oninput="renderProducts()">
+        <select id="category" onchange="renderProducts()">
+          <option value="Semua">Semua kategori</option>
+          <option>Template Canva</option><option>E-book</option><option>Template PPT</option><option>Planner</option>
+        </select>
+      </div>
+      <div class="products" id="products"></div>
+    </section>
+
+    <section class="about" id="tentang">
+      <h2>Belanja digital lebih mudah.</h2>
+      <p>Hanfard Market menyediakan produk digital praktis untuk mendukung kreativitas dan produktivitasmu.</p>
+    </section>
+  </main>
+
+  <footer><strong>Hanfard Market</strong><span>© <span id="year"></span> Hanfard Market</span></footer>
+
+  <div class="modal-backdrop" id="cartModal" onclick="backdropClose(event, 'cartModal')">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <div class="modal-heading"><h2 id="cartTitle">Keranjang belanja</h2><button class="close" onclick="closeModal('cartModal')">×</button></div>
+      <div id="cartItems"></div>
+      <div class="total-row"><strong>Total</strong><strong id="cartTotal">Rp0</strong></div>
+      <button class="primary-button full-width" id="checkoutBtn" onclick="openCheckout()">Lanjut ke checkout</button>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="checkoutModal" onclick="backdropClose(event, 'checkoutModal')">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <div class="modal-heading"><h2 id="checkoutTitle">Checkout</h2><button class="close" onclick="closeModal('checkoutModal')">×</button></div>
+      <form id="checkoutForm">
+        <label>Nama lengkap<input name="name" required placeholder="Nama kamu"></label>
+        <label>Email aktif<input name="email" type="email" required placeholder="nama@email.com"></label>
+        <label>Metode pembayaran<select name="payment" id="paymentMethod"><option value="Transfer bank">Transfer bank</option><option value="QRIS">QRIS</option></select></label>
+        <p class="payment-note" id="paymentNote">Informasi rekening resmi akan diberikan admin setelah pesanan diperiksa. Jangan transfer ke rekening yang belum diverifikasi.</p>
+        <p class="notice">Ini demonstrasi frontend. Pembayaran belum diproses sungguhan.</p>
+        <button class="primary-button full-width" type="submit">Buat pesanan</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="successModal">
+    <section class="modal success" role="dialog" aria-modal="true">
+      <div class="success-icon">✓</div><h2>Pesanan berhasil dibuat</h2>
+      <p id="successText"></p><p class="payment-note" id="successPayment"></p>
+      <button class="primary-button full-width" onclick="closeModal('successModal')">Selesai</button>
+    </section>
+  </div>
+</body>
+</html>
